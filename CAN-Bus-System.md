@@ -39,4 +39,9 @@ This structure contains several key parameters that are typically defined in a C
 This is the constructor for an Instance of FS_CAN. The only parameter is a pointer to an instance of FlexCAN_T4, which is the lower-level CAN library used to interface with the CAN peripheral on the Teensy 4.1 
 
 #### `void subscribe_to_message(CAN_MSG *msg);`
-Adds a `CAN_MSG` to a hash-map with the ID as the key and the message as the value. 
+Adds a `CAN_MSG` to a hash-map with the ID as the key and the message as the value. This is used in the interupt service routine (ISR) that is triggered when a message is received to look up the correct message and signals to update the value all in the ISR. 
+
+#### `void CAN_RX_ISR(const CAN_message_t &msg);`
+This is the function that is called when a CAN message is received. 
+
+#### `
