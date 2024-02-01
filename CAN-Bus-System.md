@@ -44,4 +44,3 @@ Adds a `CAN_MSG` to a hash-map with the ID as the key and the message as the val
 #### `void CAN_RX_ISR(const CAN_message_t &msg);`
 This is the function that is called when a CAN message is received. 
 
-#### `
